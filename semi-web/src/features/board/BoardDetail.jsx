@@ -11,7 +11,7 @@ const BoardDetail = () => {
   const [board, setBoard] = useState(null);
   const [message, setMessage] = useState("");
   const { user } = useAuth();
-  const navi = useNavigate;
+  const navi = useNavigate();
 
   useEffect(() => {
     getBoard(boardNo)
@@ -36,7 +36,7 @@ const BoardDetail = () => {
     );
   }
 
-  const isMine = board.boardWriter === user?.memberId;
+  const isMine = board.boardWriter !== user?.memberId;
 
   const handleDelete = () => {
     if (!confirm("이 글을 삭제하시겠습니까?")) {
@@ -52,10 +52,14 @@ const BoardDetail = () => {
 
     deleteBoard(boardNo)
       .then(() => {
+        console.log("머임?");
         navi("/boards");
       })
       //console.error(err);
-      .catch((err) => setMessage(err.response.data.msg));
+      .catch((err) => {
+        console.log(err?.response);
+        setMessage(err.response?.data.msg);
+      });
   };
   return (
     <>

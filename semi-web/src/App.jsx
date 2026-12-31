@@ -10,6 +10,7 @@ import DeleteAccount from "./features/member/DeleteAccount";
 import BoardList from "./features/board/BoardList";
 import BoardDetail from "./features/board/BoardDetail";
 import BoardForm from "./features/board/BoardForm";
+import Chat from "./features/chat/Chat";
 
 function App() {
   return (

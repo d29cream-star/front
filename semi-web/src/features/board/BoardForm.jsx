@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { createBoard, updateBoard } from "./boardApi";
+import { createBoard, getBoard, updateBoard } from "./boardApi";
 import { useAuth } from "../../context/AuthContext";
 
 const BoardForm = () => {
@@ -28,7 +28,7 @@ const BoardForm = () => {
           navi("/boards");
         }
         setBoardTitle(board.boardTitle);
-        setBoardContent(board.boardCotent);
+        setBoardContent(board.boardContent);
         setFileUrl(board.fileUrl ?? "");
         setReady(true);
       })
@@ -52,7 +52,7 @@ const BoardForm = () => {
       ? updateBoard(boardNo, formData)
       : createBoard(formData);
     request
-      .then(() => navi(editing ? `boards/${boardNo}` : "/boards"))
+      .then(() => navi(editing ? `/boards/${boardNo}` : "/boards"))
       .catch((err) => {
         console.error(err.response);
       });
