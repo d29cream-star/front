@@ -16,10 +16,7 @@ function App() {
     <>
       <Routes>
         <Route element={<Layout />}>
-          <Route
-            path="/"
-            element={<div style={{ height: "400px" }}>메인페이지</div>}
-          />
+          <Route path="/" element={<Chat />} />
           <Route path="/boards" element={<BoardList />} />
           <Route path="/boards/:boardNo" element={<BoardDetail />} />
           <Route path="/signup" element={<SignUp />} />
