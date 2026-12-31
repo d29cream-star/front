@@ -3,7 +3,7 @@ import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import { getBoards } from "./boardApi";
 import { formatDate } from "../../util/formatDate";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const BoardList = () => {
   const { user } = useAuth();
@@ -12,6 +12,7 @@ const BoardList = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(false);
+  const navi = useNavigate();
 
   useEffect(() => {
     getBoards(page)
@@ -49,8 +50,7 @@ const BoardList = () => {
 
       {user && (
         <p>
-          <button>게시글쓰기</button>
-          {""}
+          <button onClick={() => navi("/boards/form")}>게시글쓰기</button>
         </p>
       )}
       {boards.length > 0 && (

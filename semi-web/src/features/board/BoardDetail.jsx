@@ -12,6 +12,7 @@ const BoardDetail = () => {
   const [message, setMessage] = useState("");
   const { user } = useAuth();
   const navi = useNavigate;
+
   useEffect(() => {
     getBoard(boardNo)
       .then((res) => {
@@ -53,6 +54,7 @@ const BoardDetail = () => {
       .then(() => {
         navi("/boards");
       })
+      //console.error(err);
       .catch((err) => setMessage(err.response.data.msg));
   };
   return (
@@ -78,6 +80,7 @@ const BoardDetail = () => {
 
       {!isMine && (
         <p>
+          <button onClick={() => navi(`/boards/${boardNo}/form`)}>수정</button>
           <button type="reset" onClick={handleDelete}>
             삭제
           </button>

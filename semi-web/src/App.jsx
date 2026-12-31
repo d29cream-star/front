@@ -9,6 +9,7 @@ import NotFound from "./components/common/NotFound";
 import DeleteAccount from "./features/member/DeleteAccount";
 import BoardList from "./features/board/BoardList";
 import BoardDetail from "./features/board/BoardDetail";
+import BoardForm from "./features/board/BoardForm";
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
             <Route path="/mypage" element={<MyPage />} />
             <Route path="/password" element={<ChangePassword />} />
             <Route path="/delete" element={<DeleteAccount />} />
+            <Route path="/boards/form" element={<BoardForm />} />
+            <Route path="/boards/:boardNo/form" element={<BoardForm />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />
